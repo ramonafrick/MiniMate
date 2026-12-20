@@ -17,7 +17,8 @@ Output `artifacts/web/wwwroot`. For GitHub Pages under a repo sub-path: set `<ba
 ## CI sketch (`.github/workflows/ci.yml`)
 
 - `windows-latest` or `ubuntu-latest` + `actions/setup-dotnet` (10.0.x).
-- `dotnet build src/MiniMate.Web` and module projects; `dotnet format … --verify-no-changes`; `dotnet test` when test projects exist.
+- `dotnet build src/MiniMate.Web` and module projects; `dotnet format … --verify-no-changes`; `dotnet test src/MiniMate.sln --filter "Category!=E2E"`.
+- E2E job (separate, after build): `playwright.ps1 install --with-deps chromium`, then `dotnet test tests/MiniMate.E2E.Tests` (starts the host itself) — or publish the web app, serve it statically and set `MINIMATE_BASE_URL`. See `testing`.
 - Optional job `android`: `dotnet workload install maui-android`, `dotnet publish src/MiniMate.Maui -f net10.0-android -c Release`, upload the APK as artifact; keystore from secrets only.
 
 ## APK release checklist

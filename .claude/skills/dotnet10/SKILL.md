@@ -25,7 +25,7 @@ Related skills: `architecture` (where code goes), `blazor-ui` (components), `loc
 ```bash
 dotnet build src/MiniMate.sln                      # needs MAUI workloads; see below if it fails
 dotnet format src/MiniMate.sln --verify-no-changes
-dotnet test src/MiniMate.sln                       # no test projects exist yet — if added, they go under tests/
+dotnet test src/MiniMate.sln --filter "Category!=E2E"   # unit + component tests (E2E: see `testing`)
 dotnet run --project src/MiniMate.Web              # web host
 dotnet publish src/MiniMate.Web -c Release         # web deployment
 ```
@@ -34,4 +34,4 @@ Building only the web + modules (no MAUI workload): `dotnet build src/MiniMate.W
 
 ## Tests
 
-No test projects exist yet. When adding the first: `tests/MiniMate.Modules.<X>.Tests` (xUnit; bUnit for components), hand-written fakes or NSubstitute (decide once, record it here), never real HTTP calls.
+Test projects live under `tests/` (xUnit, bUnit, NSubstitute, Playwright). Layout, conventions and commands: `testing` skill. Never call real HTTP endpoints from tests.

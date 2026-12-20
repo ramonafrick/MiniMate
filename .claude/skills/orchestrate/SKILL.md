@@ -23,7 +23,7 @@ Run the 9 phases in order. Delegated phases may isolate context. Use only agents
 | — | **HITL gate** | — | AskUserQuestion: approve requirements.md? |
 | 2 | Plan | session model or an available Plan agent | modules and vertical slices |
 | — | **HITL gate** | — | AskUserQuestion: approve plan.md, which slice first? |
-| 3+4 | Implement + Build (per slice, loop) | Sonnet / Haiku | agent `implementer` → agent `build-fixer` |
+| 3+4 | Implement + Build (per slice, loop) | Sonnet / Haiku | small slice: inline (see "Lean mode"); otherwise agent `implementer` → agent `build-fixer` |
 | 5 | Verify (visual, real browser) | Sonnet | agent `visual-checker` (only if visible UI changed) |
 | 6 | Review | Sonnet | agents `code-reviewer` + `security-reviewer` in parallel |
 | 7 | Documentation | Sonnet | agent `docs-writer` |
@@ -32,7 +32,7 @@ Run the 9 phases in order. Delegated phases may isolate context. Use only agents
 
 Before starting: determine from the `architecture` skill and the repository which projects are affected (modules under `src/Modules`, `MiniMate.Web`, `MiniMate.Maui`). A feature normally has to work in both hosts (Web and Android APK); ask only about host or scope decisions that cannot be derived from the request.
 
-Project skills (name them per slice in the phase 2 plan; the agents load them through their `skills:` frontmatter): `architecture` (modules, dependencies, hosts), `dotnet10` (C#/CLI), `blazor-ui` (components, design system), `localization` (texts), `maui-android` (MAUI host, APK), `browser-check` (visual check in a browser), `release` (CI, web publish, APK release).
+Project skills (name them per slice in the phase 2 plan; the agents load them through their `skills:` frontmatter): `architecture` (modules, dependencies, hosts), `dotnet10` (C#/CLI), `blazor-ui` (components, design system), `localization` (texts), `maui-android` (MAUI host, APK), `browser-check` (visual check in a browser), `testing` (xUnit/bUnit/E2E under `tests/`), `release` (CI, web publish, APK release).
 
 ---
 
@@ -52,7 +52,7 @@ Research before planning: for every technical choice that the requirements, code
 
 A good slice cuts through the projects that are actually affected (Domain → Application → UI → host registration), is testable without the next slice and stays small enough to review. It respects the dependency rules (`Location ← Weather ← Clothing`, modules never reference hosts). A new module only according to the criteria in the `architecture` skill.
 
-Result: `docs/plan.md` with a module overview and per slice: name, goal, projects/files, tests (xUnit/bUnit if test projects exist; **pages/states/viewports for the visual check** if visible), acceptance, dependencies. Plus the build and test commands from the repository.
+Result: `docs/plan.md` with a module overview and per slice: name, goal, projects/files, tests (xUnit/bUnit in `tests/MiniMate.<Module>.Tests`, E2E only if a core flow changes; **pages/states/viewports for the visual check** if visible), acceptance, dependencies. Plus the build and test commands from the repository.
 
 **STOP**: Show the slice table and the open decisions with their options and sources, and ask via `AskUserQuestion`: approve, and which slice first?
 
@@ -132,4 +132,19 @@ For each file under `.claude/` touched or created in phase 8:
 - No assumptions: research first (code, `docs/`, official sources), cite the sources, and present options with a recommendation instead of deciding silently.
 - After 2 failed fix attempts on the same problem: stop guessing and involve the user.
 - Use delegation only if suitable agents are actually available and useful for the task.
-- Do not treat unimplemented parts (e.g. iOS, store release, test projects) as existing project state.
+- Do not treat unimplemented parts (e.g. iOS, store release) as existing project state.
+
+---
+
+## Lean mode (small slices)
+
+Delegation re-derives context on every spawn and costs more than it saves for small changes. A slice is **small** if it touches one module, adds or changes only a few files and has no new cross-module dependency, new platform service or new package. For a small slice:
+
+- Implement and test **inline** in the current session (no `implementer`), run `dotnet build src/MiniMate.Web` and `dotnet test tests/MiniMate.<Module>.Tests` yourself; use `build-fixer` only if the loop does not turn green after two attempts.
+- Tests still happen (xUnit/bUnit at the lowest level that can fail, see `testing`), reviews still happen (phase 6), the visual check only when UI changed.
+- Keep the agents for what profits from isolated context: `code-reviewer` + `security-reviewer` (phase 6), `visual-checker` (phase 5), `docs-writer` (phase 7) and large multi-module slices.
+
+## Tests in the workflow
+
+- Per slice: unit/component tests for the touched module (`dotnet test tests/MiniMate.<Module>.Tests`). The full fast suite is `dotnet test src/MiniMate.sln --filter "Category!=E2E"`.
+- E2E (`tests/MiniMate.E2E.Tests`, Playwright): after the last slice, only if a core flow or route changed, and always in CI. Add the E2E case through `test-writer`.

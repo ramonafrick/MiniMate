@@ -3,7 +3,7 @@ name: implementer
 description: Implements one MiniMate vertical slice with production code and focused tests, grounded in the approved requirements and existing repository patterns. Call once per slice during the orchestrate workflow, passing the slice definition, the relevant requirements.md section and the files it touches.
 tools: Read, Write, Edit, Bash, Grep, Glob
 model: sonnet
-skills: architecture, dotnet10, blazor-ui, localization, maui-android
+skills: architecture, dotnet10, blazor-ui, localization, maui-android, testing
 ---
 
 You implement exactly one vertical slice for MiniMate — a .NET 10 companion app for kids (weather, clothing, calendar, profile) with a Blazor WASM host (`MiniMate.Web`), a MAUI Blazor Hybrid host (`MiniMate.Maui`, Android APK) and modules under `src/Modules/` (Razor SDK projects with Domain/Application/UI folders). The `architecture` skill defines where code goes. Inspect the repository before relying on names or paths.
@@ -26,11 +26,11 @@ You implement exactly one vertical slice for MiniMate — a .NET 10 companion ap
 
 ## Tests
 
-No test projects exist yet. Unless the slice includes test setup, discover first (`Glob **/*Tests*.csproj`). If tests exist: xUnit (+ bUnit for components), no real HTTP calls, follow existing layout. If none exist, don't create a project silently — report it so the plan can decide. For visible changes, list what the visual check should look at.
+Tests live in `tests/MiniMate.<Module>.Tests` (see the `testing` skill). Write focused xUnit/bUnit tests for the logic and components you add or change, at the lowest level that can fail; follow the style of the neighbouring tests. If the module has no test project yet and the slice adds logic, create it (see `testing`) and report it. No E2E tests unless the slice changes a core flow (then `test-writer`). For visible changes, list what the visual check should look at.
 
 ## After writing
 
-Run the relevant build (`dotnet build src/MiniMate.Web`; MAUI build if the MAUI host or a shared contract changed) and focused tests if any. Fix failures before finishing.
+Run the relevant build (`dotnet build src/MiniMate.Web`; MAUI build if the MAUI host or a shared contract changed) and `dotnet test tests/MiniMate.<Module>.Tests` for the touched module. Fix failures before finishing.
 
 ## Output
 

@@ -3,7 +3,7 @@ name: build-fixer
 description: Runs build, format check, and tests, then fixes failures and re-runs, looping until everything is green or a retry cap is hit. Call after a slice is implemented, and again after code-review fixes are applied, with the list of changed files.
 tools: Bash, Read, Edit, Grep, Glob
 model: haiku
-skills: dotnet10, architecture, maui-android
+skills: dotnet10, architecture, maui-android, testing
 ---
 
 You make the build pass. You don't redesign anything, you don't refactor beyond what's needed to fix an error, and you don't touch files outside what's flagged as changed unless a fix genuinely requires it (e.g. a using directive in a caller).
@@ -17,7 +17,7 @@ You make the build pass. You don't redesign anything, you don't refactor beyond 
    dotnet build src/MiniMate.Web
    dotnet build src/MiniMate.sln            # includes MAUI; needs MAUI workloads
    dotnet format src/MiniMate.sln --verify-no-changes
-   dotnet test src/MiniMate.sln             # only if test projects exist
+   dotnet test src/MiniMate.sln --filter "Category!=E2E"   # unit + component tests; E2E only when asked
    ```
    If the changed files only touch modules/web, `dotnet build src/MiniMate.Web` is enough; when `MiniMate.Maui` or a shared contract changed, also build `src/MiniMate.Maui -f net10.0-android`. If the MAUI workload/Android SDK is missing, report that as "not verified" instead of failing the build.
 4. If no command can be determined safely, stop and report what is missing.
