@@ -2,6 +2,13 @@
 
 A modular digital companion with useful everyday tools, built with Blazor WebAssembly - designed to help kids learn and make smart daily decisions.
 
+[![CI](https://github.com/ramonafrick/MiniMate/actions/workflows/ci.yml/badge.svg)](https://github.com/ramonafrick/MiniMate/actions/workflows/ci.yml)
+[![Pages](https://github.com/ramonafrick/MiniMate/actions/workflows/pages.yml/badge.svg)](https://github.com/ramonafrick/MiniMate/actions/workflows/pages.yml)
+
+### [▶ Open MiniMate](https://ramonafrick.github.io/MiniMate/)
+
+Runs in the browser (German and English), nothing to install. Release and setup notes: [docs/Release.md](docs/Release.md).
+
 ## What is MiniMate?
 MiniMate is a modern web application that combines various practical modules in a unified, user-friendly interface. Each module is developed independently and can be extended separately. The goal is to help children learn to make informed decisions about their daily activities.
 
