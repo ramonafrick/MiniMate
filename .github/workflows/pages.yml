@@ -1,0 +1,69 @@
+name: Pages
+
+# Publishes the Blazor WASM host to https://ramonafrick.github.io/MiniMate/ after a green CI run on main.
+# One-time setup: repository Settings > Pages > Source: "GitHub Actions".
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          global-json-file: global.json
+
+      - name: Publish
+        run: dotnet publish src/MiniMate.Web -c Release -o artifacts/publish
+
+      # base href, service worker base, index.html hash in service-worker-assets.js, 404.html, .nojekyll (deploy/finish-site.sh).
+      - name: Finish the site for the /MiniMate/ path
+        run: bash deploy/finish-site.sh artifacts/publish/wwwroot /MiniMate/
+
+      # Independent second check: a wrong hash makes the service worker installation fail on the visitor's device.
+      - name: Check the published site
+        working-directory: artifacts/publish/wwwroot
+        run: |
+          actual="sha256-$(openssl dgst -sha256 -binary index.html | openssl base64 -A)"
+          grep -qF "\"hash\": \"$actual\"," service-worker-assets.js || { echo "::error::index.html hash does not match service-worker-assets.js"; exit 1; }
+          grep -qF '<base href="/MiniMate/" />' index.html || { echo "::error::base href missing"; exit 1; }
+          grep -qF 'const base = "/MiniMate/";' service-worker.js || { echo "::error::service worker base missing"; exit 1; }
+          test -f 404.html && test -f .nojekyll
+          test -f _framework/blazor.webassembly.js
+          ! find . -name '*.br' -o -name '*.gz' | grep -q .
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: artifacts/publish/wwwroot
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

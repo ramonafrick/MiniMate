@@ -1,0 +1,192 @@
+name: Android
+
+# Builds the Android APK of src/MiniMate.Maui.
+#   - push to main touching the MAUI host, or workflow_dispatch: build check; APK as workflow artifact (signed with the debug key, NOT for distribution)
+#   - push of tag android-v<major>.<minor>.<patch>[-suffix]: signed release APK, attached to a GitHub Release (pre-release if the tag has a suffix)
+# Signing secrets (repository secrets, never printed): ANDROID_KEYSTORE_BASE64, ANDROID_KEY_ALIAS, ANDROID_KEYSTORE_PASSWORD.
+# Without them a tag build fails on purpose. See docs/Release.md for the one-time setup.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["android-v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # Branch pushes build only when the MAUI host or a module changed; tags and manual runs always build.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.diff.outputs.run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - id: diff
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          run=true
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && [[ "$GITHUB_REF" == refs/heads/* ]] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -qE '^(src/MiniMate\.Maui/|src/Modules/|\.github/workflows/android\.yml|global\.json)' || run=false
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      release: ${{ steps.version.outputs.release }}
+    env:
+      TAG: ${{ startsWith(github.ref, 'refs/tags/android-v') && github.ref_name || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          global-json-file: global.json
+
+      - name: Resolve version and release mode
+        id: version
+        run: |
+          if [ -n "$TAG" ]; then
+            [[ "$TAG" =~ ^android-v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z][0-9A-Za-z.]*)?$ ]] || { echo "::error::Tag must match android-v<major>.<minor>.<patch>[-suffix]"; exit 1; }
+            version=${TAG#android-v}; release=true
+            # A final release (no suffix) must be a commit on main; pre-releases may come from any branch.
+            if [[ "$version" != *-* ]]; then
+              git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::Final release tags must be on main"; exit 1; }
+            fi
+          else
+            version=0.0.0-dev; release=false
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"; echo "release=$release" >> "$GITHUB_OUTPUT"
+          echo "Version $version, release=$release"
+
+      - name: Check the signing secrets (release builds only)
+        if: steps.version.outputs.release == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          missing=""
+          [ -n "$KEYSTORE_BASE64" ] || missing="$missing ANDROID_KEYSTORE_BASE64"
+          [ -n "$KEY_ALIAS" ] || missing="$missing ANDROID_KEY_ALIAS"
+          [ -n "$KEYSTORE_PASSWORD" ] || missing="$missing ANDROID_KEYSTORE_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository secrets:$missing (see docs/Release.md)"
+            exit 1
+          fi
+
+      - name: Install the MAUI Android workload
+        run: dotnet workload install maui-android
+
+      # Own JDK and Android SDK under RUNNER_TEMP: independent of the runner image.
+      - name: Install Android SDK and JDK
+        run: >
+          dotnet build src/MiniMate.Maui -t:InstallAndroidDependencies -f net10.0-android
+          "-p:AndroidSdkDirectory=$RUNNER_TEMP/android-sdk"
+          "-p:JavaSdkDirectory=$RUNNER_TEMP/jdk"
+          -p:AcceptAndroidSDKLicenses=True
+
+      - name: Decode the keystore
+        if: steps.version.outputs.release == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/minimate.keystore" || { echo "::error::ANDROID_KEYSTORE_BASE64 is not valid base64"; exit 1; }
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/minimate.keystore" >> "$GITHUB_ENV"
+
+      - name: Publish the APK
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          RELEASE: ${{ steps.version.outputs.release }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          args=(-f net10.0-android -c Release -p:AndroidPackageFormats=apk
+            "-p:ApplicationVersion=$GITHUB_RUN_NUMBER" "-p:ApplicationDisplayVersion=${VERSION%%-*}"
+            "-p:AndroidSdkDirectory=$RUNNER_TEMP/android-sdk" "-p:JavaSdkDirectory=$RUNNER_TEMP/jdk")
+          if [ "$RELEASE" = "true" ]; then
+            args+=(-p:AndroidKeyStore=true "-p:AndroidSigningKeyStore=$ANDROID_KEYSTORE_PATH" "-p:AndroidSigningKeyAlias=$KEY_ALIAS"
+              -p:AndroidSigningKeyPass=env:ANDROID_KEY_PASSWORD -p:AndroidSigningStorePass=env:ANDROID_STORE_PASSWORD)
+          fi
+          dotnet publish src/MiniMate.Maui "${args[@]}"
+
+      - name: Collect and verify the APK
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          RELEASE: ${{ steps.version.outputs.release }}
+        run: |
+          publish=src/MiniMate.Maui/bin/Release/net10.0-android/publish
+          apk=$(find "$publish" -name '*-Signed.apk' | head -1)
+          [ -n "$apk" ] || apk=$(find "$publish" -name '*.apk' | head -1)
+          [ -n "$apk" ] || { echo "::error::No APK found in $publish"; find src/MiniMate.Maui/bin -name '*.apk' -o -name '*.aab'; exit 1; }
+          mkdir -p artifacts
+          name="MiniMate-$VERSION.apk"; [ "$RELEASE" = "true" ] || name="MiniMate-$VERSION-debugsigned.apk"
+          cp "$apk" "artifacts/$name"
+          bt=$(ls -d "$RUNNER_TEMP"/android-sdk/build-tools/* | sort -V | tail -1)
+          export JAVA_HOME=$(dirname "$(dirname "$(find "$RUNNER_TEMP/jdk" -name java -type f | head -1)")")
+          "$bt/apksigner" verify --verbose --print-certs "artifacts/$name"
+          # MiniMate needs internet (Open-Meteo) and location: a Release APK that lost them would be silently broken.
+          perms=$("$bt/aapt2" dump permissions "artifacts/$name")
+          echo "$perms"
+          for p in android.permission.INTERNET android.permission.ACCESS_FINE_LOCATION; do
+            grep -q "$p" <<<"$perms" || { echo "::error::APK lacks $p"; exit 1; }
+          done
+          echo "SHA-256 of $name: $(sha256sum "artifacts/$name" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Delete the decoded keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/minimate.keystore"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: minimate-apk
+          path: artifacts/*.apk
+          if-no-files-found: error
+
+  # Delivery: only for tags, only with a signed APK. Final releases additionally need a green CI run on that commit.
+  release:
+    needs: build
+    if: needs.build.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - name: Final release only on a commit with green CI
+        if: ${{ !contains(needs.build.outputs.version, '-') }}
+        run: |
+          green=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&event=push&branch=main&status=completed" \
+            --jq '[.workflow_runs[] | select(.conclusion == "success")] | length')
+          [ "$green" -ge 1 ] || { echo "::error::No successful CI run on main for $GITHUB_SHA"; exit 1; }
+
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: minimate-apk
+          path: artifacts
+
+      - name: Create the GitHub Release
+        run: |
+          flags=""; [[ "$VERSION" == *-* ]] && flags="--prerelease"
+          gh release create "android-v$VERSION" artifacts/*.apk --repo "$GITHUB_REPOSITORY" --verify-tag --title "MiniMate $VERSION (Android)" --generate-notes $flags

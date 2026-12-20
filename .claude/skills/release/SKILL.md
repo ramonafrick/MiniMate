@@ -22,7 +22,7 @@ One workflow, two job groups, runs on push to `main`, on PRs and manually. Solut
 - **security-gate**: `gitleaks` (full history), `nuget-vulnerable` (`dotnet list package --vulnerable --include-transitive`, fails on any finding), `security-exceptions` (validates `.trivyignore`: reason comment + `exp:` date, not expired, max 90 days) → `trivy-fs` (HIGH/CRITICAL, unfixed ignored, uses `.trivyignore`). No `trivy-image`: there is no container image.
 - Rules: all actions pinned by SHA with the version as comment (Dependabot updates them weekly, also NuGet), `permissions: contents: read`, `persist-credentials: false`. Resolve a tag to a SHA with `git ls-remote --tags https://github.com/<owner>/<repo>.git`.
 - A vulnerable NuGet package is fixed by updating it (keep Microsoft.* on the same 10.0.x patch); only if impossible add a justified, expiring entry to `.trivyignore`.
-- Not in CI yet: Android APK build/signing, GitHub Pages deploy (separate workflows, see below and the HeroPath repo as reference). Optional APK job: `dotnet workload install maui-android`, `dotnet publish src/MiniMate.Maui -f net10.0-android -c Release`, keystore from secrets only.
+- Delivery workflows (separate files): `pages.yml` (after green CI on main: publish, `deploy/finish-site.sh <wwwroot> /MiniMate/`, verify, deploy to GitHub Pages; needs Settings > Pages > Source "GitHub Actions") and `android.yml` (build check on MAUI/module changes; tag `android-v<x.y.z>[-suffix]` = signed APK on a GitHub Release; secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEY_ALIAS`, `ANDROID_KEYSTORE_PASSWORD`). One-time setup for the user: `docs/Release.md`.
 
 ## APK release checklist
 
