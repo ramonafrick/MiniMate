@@ -93,7 +93,8 @@ namespace MiniMate.Modules.Weather.Domain
                 >= 282 and < 304 => WeatherResources.Wind_WNW,
                 >= 304 and < 326 => WeatherResources.Wind_NW,
                 >= 326 and < 348 => WeatherResources.Wind_NNW,
-                >= 348 => WeatherResources.Wind_N // Explicitly for 348-359
+                >= 348 => WeatherResources.Wind_N, // Explicitly for 348-359
+                _ => WeatherResources.Wind_N // Unreachable after normalisation; keeps the switch exhaustive
             };
         }
 
