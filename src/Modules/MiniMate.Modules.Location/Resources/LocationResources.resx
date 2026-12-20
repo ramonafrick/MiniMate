@@ -82,9 +82,6 @@
   <data name="GeolocationUnavailable" xml:space="preserve">
     <value>Standort ist nicht verfügbar. Bitte überprüfen Sie Ihre Internetverbindung oder GPS-Einstellungen.</value>
   </data>
-  <data name="LocationApproximate" xml:space="preserve">
-    <value>ℹ️ Ungefährer Standort basierend auf Ihrer IP-Adresse. Die Genauigkeit beträgt ca. 10-50 km.</value>
-  </data>
   <data name="UnknownLocation" xml:space="preserve">
     <value>Unbekannter Standort</value>
   </data>

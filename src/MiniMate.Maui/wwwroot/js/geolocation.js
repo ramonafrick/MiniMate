@@ -68,34 +68,3 @@ window.isGeolocationAvailable = async () => {
     return 'geolocation' in navigator;
 };
 
-// Get approximate location from IP address (fallback for desktop PCs)
-window.getLocationFromIP = async () => {
-    console.log('Getting location from IP address...');
-
-    try {
-        // Using ip-api.com (free, no API key required)
-        const response = await fetch('http://ip-api.com/json/?fields=status,message,lat,lon,city,country');
-        const data = await response.json();
-
-        console.log('IP geolocation response:', data);
-
-        if (data.status === 'success') {
-            return {
-                coords: {
-                    latitude: data.lat,
-                    longitude: data.lon,
-                    accuracy: 10000 // IP-based location is approximate (~10km accuracy)
-                },
-                timestamp: Date.now(),
-                city: data.city,
-                country: data.country,
-                isApproximate: true
-            };
-        } else {
-            throw new Error(data.message || 'Failed to get location from IP');
-        }
-    } catch (error) {
-        console.error('IP geolocation error:', error);
-        throw error;
-    }
-};

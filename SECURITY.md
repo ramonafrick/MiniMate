@@ -21,8 +21,7 @@ Only the newest release and the current `main` branch receive fixes.
 - **Location** is only read after the user allows it. Coordinates are sent to these services to get the weather and a place name:
   - [Open-Meteo](https://open-meteo.com/): forecast and place search
   - [Nominatim / OpenStreetMap](https://nominatim.org/): place name for coordinates
-- **If GPS times out**, the app falls back to an approximate location based on the IP address, using ip-api.com.
-- The web page loads fonts and scripts from third-party hosts (Google Fonts, Microsoft Azure Maps), so those hosts see the visitor's IP address.
+- **No other third parties:** fonts and scripts are shipped with the app, and there is no IP-based location fallback. If GPS is unavailable, the user searches for a place by name.
 
 ## Android app and signing
 

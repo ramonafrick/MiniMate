@@ -162,32 +162,14 @@ namespace MiniMate.Modules.Location.UI.Components
 
             try
             {
-                GeolocationPosition position;
-                bool isApproximate = false;
-
-                try
-                {
-                    // First try GPS/browser geolocation
-                    position = await JSRuntime.InvokeAsync<GeolocationPosition>("getCurrentPosition");
-                }
-                catch (JSException jsEx) when (jsEx.Message.ToLower().Contains("timeout"))
-                {
-                    // GPS timed out - try IP-based geolocation as fallback
-                    position = await JSRuntime.InvokeAsync<GeolocationPosition>("getLocationFromIP");
-                    isApproximate = true;
-                }
+                // GPS/browser geolocation only. No IP-based fallback: the user's IP address is never sent to a third party.
+                var position = await JSRuntime.InvokeAsync<GeolocationPosition>("getCurrentPosition");
 
                 // Get actual location name from coordinates using reverse geocoding
                 var locationName = await LocationService.GetLocationNameFromCoordinatesAsync(
                     position.Coords.Latitude,
                     position.Coords.Longitude
                 );
-
-                // Add indicator if location is approximate
-                if (isApproximate)
-                {
-                    locationName = $"≈ {locationName}";
-                }
 
                 SelectedLocation = new LocationData(
                     Id: 0,
@@ -223,12 +205,6 @@ namespace MiniMate.Modules.Location.UI.Components
                 }
 
                 StateHasChanged();
-
-                // Show info message if location is approximate
-                if (isApproximate)
-                {
-                    ErrorMessage = Localizer["LocationApproximate"];
-                }
             }
             catch (JSException jsEx)
             {
