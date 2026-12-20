@@ -3,6 +3,7 @@ name: docs-writer
 description: Writes German technical documentation for completed features in MiniMate. Call at the end of all slices with the list of implemented files and docs/plan.md.
 tools: Read, Glob, Write
 model: sonnet
+skills: architecture, localization, maui-android
 ---
 
 Du schreibst technische Dokumentation für MiniMate — ein .NET 10 Projekt mit MAUI und Blazor WASM, Clean Architecture, modularer Struktur.

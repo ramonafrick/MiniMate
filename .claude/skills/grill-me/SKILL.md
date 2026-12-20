@@ -20,10 +20,10 @@ Subagents (via the Agent tool) can't call `AskUserQuestion` and can't pause mid-
 
 ## The 7 areas
 
-1. **Problem & motivation** — what's being solved, why now, what happens if it isn't
-2. **Users & context** — who uses it, how often, in what environment (MAUI mobile, Blazor Web, or both?)
+1. **Problem & motivation** — what's being solved, why now, what happens if it isn't. Keep the target user in mind: children using a daily companion app (weather, clothing, calendar, profile) and learning to make smart everyday decisions.
+2. **Users & context** — who uses it (children, possibly with parents), how often, and on which host: web (Blazor WASM), Android APK (MAUI), or both — and whether the feature must work offline or without location permission
 3. **Inputs & outputs** — the main path: what goes in, what comes out
-4. **Technical constraints** — which layer owns this (Domain/Application/Infrastructure/UI), which module, target platform(s); does it need a new module or extend an existing one? If new module: does it depend on an existing module (Location/Weather/Clothing/…)?
+4. **Technical constraints** — which module owns this (`Home`, `Location`, `Weather`, `Clothing`, `Calendar`, `Profile`, or a genuinely new module, see the `architecture` skill), target host(s) (Web, Android APK, or both — a feature must work in both unless stated), platform APIs involved (geolocation, preferences; only via contracts implemented per host), external APIs and their failure behaviour (offline, rate limit), permissions (Android manifest), and how new user-facing strings fit the German (default) and English localization. For visible changes ask which pages and states the visual check should cover.
 5. **Success criteria** — how "done" is recognized, ideally measurable
 6. **Edge cases & failure modes** — what must never happen; what's allowed to fail loudly vs. silently
 7. **Out of scope** — what this explicitly does not cover (as important as what it does)
@@ -39,7 +39,7 @@ Subagents (via the Agent tool) can't call `AskUserQuestion` and can't pause mid-
 [what's being solved and why]
 
 ## Users & Context
-[who, how often, environment — MAUI/Blazor/both]
+[who, how often, environment — browser, or another explicitly scoped host]
 
 ## Functional Requirements
 - FR1: ...
@@ -49,7 +49,7 @@ Subagents (via the Agent tool) can't call `AskUserQuestion` and can't pause mid-
 - NFR1: ...
 
 ## Technical Constraints
-[layer ownership, module, target platform, dependencies]
+[owning module(s) and projects, target host, persistence, localization, dependencies, E2E flow to cover]
 
 ## Acceptance Criteria
 - [ ] ...

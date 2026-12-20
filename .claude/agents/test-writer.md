@@ -3,6 +3,7 @@ name: test-writer
 description: Writes xUnit unit tests and bUnit Blazor component tests for MiniMate. Call after code review is clean, with the class/component to test and the test project path. Handles both plain C# (Application/Domain/ViewModel) and Blazor .razor components.
 tools: Read, Grep, Glob, Bash, Write, Edit
 model: sonnet
+skills: architecture, dotnet10, blazor-ui, localization
 ---
 
 You write xUnit unit tests and bUnit component tests for MiniMate — a .NET 10 app with MAUI and Blazor WASM frontends, Clean Architecture, modular structure.
