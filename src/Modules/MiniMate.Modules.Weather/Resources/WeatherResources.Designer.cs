@@ -10,8 +10,8 @@
 
 namespace MiniMate.Modules.Weather.Resources {
     using System;
-
-
+    
+    
     /// <summary>
     ///   A strongly-typed resource class, for looking up localized strings, etc.
     /// </summary>
@@ -23,20 +23,20 @@ namespace MiniMate.Modules.Weather.Resources {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class WeatherResources {
-
+        
         private static global::System.Resources.ResourceManager resourceMan;
-
+        
         private static global::System.Globalization.CultureInfo resourceCulture;
-
+        
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        internal WeatherResources() {
+        public WeatherResources() {
         }
-
+        
         /// <summary>
         ///   Returns the cached ResourceManager instance used by this class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Resources.ResourceManager ResourceManager {
+        public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
                     global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("MiniMate.Modules.Weather.Resources.WeatherResources", typeof(WeatherResources).Assembly);
@@ -51,7 +51,7 @@ namespace MiniMate.Modules.Weather.Resources {
         ///   resource lookups using this strongly typed resource class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Globalization.CultureInfo Culture {
+        public static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
@@ -61,9 +61,378 @@ namespace MiniMate.Modules.Weather.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Bewölkung.
+        /// </summary>
+        public static string CloudCover {
+            get {
+                return ResourceManager.GetString("CloudCover", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 🌤️ Aktuelles Wetter.
+        /// </summary>
+        public static string CurrentWeather {
+            get {
+                return ResourceManager.GetString("CurrentWeather", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fehler.
+        /// </summary>
+        public static string Error {
+            get {
+                return ResourceManager.GetString("Error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wetterdaten konnten nicht geladen werden. Bitte versuchen Sie es später erneut..
+        /// </summary>
+        public static string ErrorLoadingWeatherData {
+            get {
+                return ResourceManager.GetString("ErrorLoadingWeatherData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fehler beim Laden der Wetterdaten: {0}.
+        /// </summary>
+        public static string ErrorLoadingWeatherDataWithMessage {
+            get {
+                return ResourceManager.GetString("ErrorLoadingWeatherDataWithMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Standort konnte nicht ermittelt werden. Bitte erlauben Sie den Standortzugriff oder suchen Sie manuell nach einem Ort..
+        /// </summary>
+        public static string ErrorMessageWeatherLocation {
+            get {
+                return ResourceManager.GetString("ErrorMessageWeatherLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gefühlt {0}.
+        /// </summary>
+        public static string FeelsLike {
+            get {
+                return ResourceManager.GetString("FeelsLike", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 📅 24-Stunden Vorhersage.
+        /// </summary>
+        public static string Forecast_24HourTitle {
+            get {
+                return ResourceManager.GetString("Forecast_24HourTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fehler beim Laden der Vorhersage: {0}.
+        /// </summary>
+        public static string Forecast_ErrorLoading {
+            get {
+                return ResourceManager.GetString("Forecast_ErrorLoading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lade Vorhersagedaten....
+        /// </summary>
+        public static string Forecast_LoadingData {
+            get {
+                return ResourceManager.GetString("Forecast_LoadingData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Max. Regen:.
+        /// </summary>
+        public static string Forecast_MaxRain {
+            get {
+                return ResourceManager.GetString("Forecast_MaxRain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Min/Max:.
+        /// </summary>
+        public static string Forecast_MinMax {
+            get {
+                return ResourceManager.GetString("Forecast_MinMax", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keine Vorhersagedaten verfügbar..
+        /// </summary>
+        public static string Forecast_NoDataAvailable {
+            get {
+                return ResourceManager.GetString("Forecast_NoDataAvailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Regenintensität.
+        /// </summary>
+        public static string Forecast_RainIntensity {
+            get {
+                return ResourceManager.GetString("Forecast_RainIntensity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ihr Standort konnte nicht ermittelt werden. Bitte überprüfen Sie Ihre Browser-Einstellungen und versuchen Sie es erneut..
+        /// </summary>
+        public static string GeolocationError {
+            get {
+                return ResourceManager.GetString("GeolocationError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Standortzugriff wurde verweigert. Bitte erlauben Sie den Zugriff in Ihren Browser-Einstellungen..
+        /// </summary>
+        public static string GeolocationPermissionDenied {
+            get {
+                return ResourceManager.GetString("GeolocationPermissionDenied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zeitüberschreitung beim Ermitteln Ihres Standorts. Bitte stellen Sie sicher, dass GPS aktiviert ist und versuchen Sie es erneut..
+        /// </summary>
+        public static string GeolocationTimeout {
+            get {
+                return ResourceManager.GetString("GeolocationTimeout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Standortbestimmung nicht verfügbar. Desktop-PCs haben normalerweise kein GPS. Bitte nutzen Sie die Suchfunktion, um Ihren Ort einzugeben..
+        /// </summary>
+        public static string GeolocationTimeoutDesktop {
+            get {
+                return ResourceManager.GetString("GeolocationTimeoutDesktop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Standort ist nicht verfügbar. Bitte überprüfen Sie Ihre Internetverbindung oder GPS-Einstellungen..
+        /// </summary>
+        public static string GeolocationUnavailable {
+            get {
+                return ResourceManager.GetString("GeolocationUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Luftfeuchtigkeit.
+        /// </summary>
+        public static string Humidity {
+            get {
+                return ResourceManager.GetString("Humidity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Letzte Aktualisierung: {0}.
+        /// </summary>
+        public static string LastUpdated {
+            get {
+                return ResourceManager.GetString("LastUpdated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wird geladen....
+        /// </summary>
+        public static string Loading {
+            get {
+                return ResourceManager.GetString("Loading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wetterdaten werden geladen....
+        /// </summary>
+        public static string LoadingWeatherData {
+            get {
+                return ResourceManager.GetString("LoadingWeatherData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Standort.
+        /// </summary>
+        public static string Location {
+            get {
+                return ResourceManager.GetString("Location", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ℹ️ Ungefährer Standort basierend auf Ihrer IP-Adresse. Die Genauigkeit beträgt ca. 10-50 km..
+        /// </summary>
+        public static string LocationApproximate {
+            get {
+                return ResourceManager.GetString("LocationApproximate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 📍 Mein Standort.
+        /// </summary>
+        public static string MyLocation {
+            get {
+                return ResourceManager.GetString("MyLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mein Standort.
+        /// </summary>
+        public static string MyLocationText {
+            get {
+                return ResourceManager.GetString("MyLocationText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wetter.
+        /// </summary>
+        public static string PageTitle {
+            get {
+                return ResourceManager.GetString("PageTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Niederschlag.
+        /// </summary>
+        public static string Precipitation {
+            get {
+                return ResourceManager.GetString("Precipitation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Luftdruck.
+        /// </summary>
+        public static string Pressure {
+            get {
+                return ResourceManager.GetString("Pressure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Regen.
+        /// </summary>
+        public static string Rain {
+            get {
+                return ResourceManager.GetString("Rain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erneut versuchen.
+        /// </summary>
+        public static string RetryButton {
+            get {
+                return ResourceManager.GetString("RetryButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ort suchen (z.B. Zürich, Bern, Basel...).
+        /// </summary>
+        public static string SearchPlaceholder {
+            get {
+                return ResourceManager.GetString("SearchPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Herbst.
+        /// </summary>
+        public static string Season_Autumn {
+            get {
+                return ResourceManager.GetString("Season_Autumn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Frühling.
+        /// </summary>
+        public static string Season_Spring {
+            get {
+                return ResourceManager.GetString("Season_Spring", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sommer.
+        /// </summary>
+        public static string Season_Summer {
+            get {
+                return ResourceManager.GetString("Season_Summer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Winter.
+        /// </summary>
+        public static string Season_Winter {
+            get {
+                return ResourceManager.GetString("Season_Winter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Schneefall.
+        /// </summary>
+        public static string Snowfall {
+            get {
+                return ResourceManager.GetString("Snowfall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unbekannter Standort.
+        /// </summary>
+        public static string UnknownLocation {
+            get {
+                return ResourceManager.GetString("UnknownLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to UV-Index.
+        /// </summary>
+        public static string UVIndex {
+            get {
+                return ResourceManager.GetString("UVIndex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sichtweite.
+        /// </summary>
+        public static string Visibility {
+            get {
+                return ResourceManager.GetString("Visibility", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Klar.
         /// </summary>
-        internal static string Weather_Clear {
+        public static string Weather_Clear {
             get {
                 return ResourceManager.GetString("Weather_Clear", resourceCulture);
             }
@@ -72,7 +441,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Bewölkt.
         /// </summary>
-        internal static string Weather_Cloudy {
+        public static string Weather_Cloudy {
             get {
                 return ResourceManager.GetString("Weather_Cloudy", resourceCulture);
             }
@@ -81,7 +450,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Nebel.
         /// </summary>
-        internal static string Weather_Fog {
+        public static string Weather_Fog {
             get {
                 return ResourceManager.GetString("Weather_Fog", resourceCulture);
             }
@@ -90,7 +459,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Starker Nieselregen.
         /// </summary>
-        internal static string Weather_HeavyDrizzle {
+        public static string Weather_HeavyDrizzle {
             get {
                 return ResourceManager.GetString("Weather_HeavyDrizzle", resourceCulture);
             }
@@ -99,7 +468,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Starker gefrierender Nieselregen.
         /// </summary>
-        internal static string Weather_HeavyFreezingDrizzle {
+        public static string Weather_HeavyFreezingDrizzle {
             get {
                 return ResourceManager.GetString("Weather_HeavyFreezingDrizzle", resourceCulture);
             }
@@ -108,7 +477,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Starker gefrierender Regen.
         /// </summary>
-        internal static string Weather_HeavyFreezingRain {
+        public static string Weather_HeavyFreezingRain {
             get {
                 return ResourceManager.GetString("Weather_HeavyFreezingRain", resourceCulture);
             }
@@ -117,7 +486,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Starker Regen.
         /// </summary>
-        internal static string Weather_HeavyRain {
+        public static string Weather_HeavyRain {
             get {
                 return ResourceManager.GetString("Weather_HeavyRain", resourceCulture);
             }
@@ -126,7 +495,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Starke Regenschauer.
         /// </summary>
-        internal static string Weather_HeavyRainShowers {
+        public static string Weather_HeavyRainShowers {
             get {
                 return ResourceManager.GetString("Weather_HeavyRainShowers", resourceCulture);
             }
@@ -135,7 +504,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Starker Schneefall.
         /// </summary>
-        internal static string Weather_HeavySnowfall {
+        public static string Weather_HeavySnowfall {
             get {
                 return ResourceManager.GetString("Weather_HeavySnowfall", resourceCulture);
             }
@@ -144,7 +513,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Starke Schneeschauer.
         /// </summary>
-        internal static string Weather_HeavySnowShowers {
+        public static string Weather_HeavySnowShowers {
             get {
                 return ResourceManager.GetString("Weather_HeavySnowShowers", resourceCulture);
             }
@@ -153,7 +522,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Leichter Nieselregen.
         /// </summary>
-        internal static string Weather_LightDrizzle {
+        public static string Weather_LightDrizzle {
             get {
                 return ResourceManager.GetString("Weather_LightDrizzle", resourceCulture);
             }
@@ -162,7 +531,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Leichter gefrierender Nieselregen.
         /// </summary>
-        internal static string Weather_LightFreezingDrizzle {
+        public static string Weather_LightFreezingDrizzle {
             get {
                 return ResourceManager.GetString("Weather_LightFreezingDrizzle", resourceCulture);
             }
@@ -171,7 +540,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Leichter gefrierender Regen.
         /// </summary>
-        internal static string Weather_LightFreezingRain {
+        public static string Weather_LightFreezingRain {
             get {
                 return ResourceManager.GetString("Weather_LightFreezingRain", resourceCulture);
             }
@@ -180,7 +549,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Leichter Regen.
         /// </summary>
-        internal static string Weather_LightRain {
+        public static string Weather_LightRain {
             get {
                 return ResourceManager.GetString("Weather_LightRain", resourceCulture);
             }
@@ -189,7 +558,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Leichte Regenschauer.
         /// </summary>
-        internal static string Weather_LightRainShowers {
+        public static string Weather_LightRainShowers {
             get {
                 return ResourceManager.GetString("Weather_LightRainShowers", resourceCulture);
             }
@@ -198,7 +567,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Leichter Schneefall.
         /// </summary>
-        internal static string Weather_LightSnowfall {
+        public static string Weather_LightSnowfall {
             get {
                 return ResourceManager.GetString("Weather_LightSnowfall", resourceCulture);
             }
@@ -207,7 +576,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Leichte Schneeschauer.
         /// </summary>
-        internal static string Weather_LightSnowShowers {
+        public static string Weather_LightSnowShowers {
             get {
                 return ResourceManager.GetString("Weather_LightSnowShowers", resourceCulture);
             }
@@ -216,7 +585,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Überwiegend klar.
         /// </summary>
-        internal static string Weather_MainlyClear {
+        public static string Weather_MainlyClear {
             get {
                 return ResourceManager.GetString("Weather_MainlyClear", resourceCulture);
             }
@@ -225,7 +594,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Mässiger Nieselregen.
         /// </summary>
-        internal static string Weather_ModerateDrizzle {
+        public static string Weather_ModerateDrizzle {
             get {
                 return ResourceManager.GetString("Weather_ModerateDrizzle", resourceCulture);
             }
@@ -234,7 +603,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Mässiger Regen.
         /// </summary>
-        internal static string Weather_ModerateRain {
+        public static string Weather_ModerateRain {
             get {
                 return ResourceManager.GetString("Weather_ModerateRain", resourceCulture);
             }
@@ -243,7 +612,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Mässige Regenschauer.
         /// </summary>
-        internal static string Weather_ModerateRainShowers {
+        public static string Weather_ModerateRainShowers {
             get {
                 return ResourceManager.GetString("Weather_ModerateRainShowers", resourceCulture);
             }
@@ -252,7 +621,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Mässiger Schneefall.
         /// </summary>
-        internal static string Weather_ModerateSnowfall {
+        public static string Weather_ModerateSnowfall {
             get {
                 return ResourceManager.GetString("Weather_ModerateSnowfall", resourceCulture);
             }
@@ -261,7 +630,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Teilweise bewölkt.
         /// </summary>
-        internal static string Weather_PartlyCloudy {
+        public static string Weather_PartlyCloudy {
             get {
                 return ResourceManager.GetString("Weather_PartlyCloudy", resourceCulture);
             }
@@ -270,7 +639,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Reifnebel.
         /// </summary>
-        internal static string Weather_RimeFog {
+        public static string Weather_RimeFog {
             get {
                 return ResourceManager.GetString("Weather_RimeFog", resourceCulture);
             }
@@ -279,7 +648,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Schneekörner.
         /// </summary>
-        internal static string Weather_SnowGrains {
+        public static string Weather_SnowGrains {
             get {
                 return ResourceManager.GetString("Weather_SnowGrains", resourceCulture);
             }
@@ -288,7 +657,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Gewitter.
         /// </summary>
-        internal static string Weather_Thunderstorm {
+        public static string Weather_Thunderstorm {
             get {
                 return ResourceManager.GetString("Weather_Thunderstorm", resourceCulture);
             }
@@ -297,7 +666,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Gewitter mit starkem Hagel.
         /// </summary>
-        internal static string Weather_ThunderstormHeavyHail {
+        public static string Weather_ThunderstormHeavyHail {
             get {
                 return ResourceManager.GetString("Weather_ThunderstormHeavyHail", resourceCulture);
             }
@@ -306,7 +675,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Gewitter mit leichtem Hagel.
         /// </summary>
-        internal static string Weather_ThunderstormLightHail {
+        public static string Weather_ThunderstormLightHail {
             get {
                 return ResourceManager.GetString("Weather_ThunderstormLightHail", resourceCulture);
             }
@@ -315,16 +684,70 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Unbekannt.
         /// </summary>
-        internal static string Weather_Unknown {
+        public static string Weather_Unknown {
             get {
                 return ResourceManager.GetString("Weather_Unknown", resourceCulture);
             }
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Diese App zeigt nur allgemeine Wetterinformationen. Wetterwarnungen werden nicht angezeigt. Bei wichtigen Wetterlagen frag bitte deine Eltern oder schaut zusammen in die offiziellen Wetterwarnungen..
+        /// </summary>
+        public static string WeatherWarningNotice {
+            get {
+                return ResourceManager.GetString("WeatherWarningNotice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 📅 7-Tage Vorhersage.
+        /// </summary>
+        public static string WeeklyForecast_7DayTitle {
+            get {
+                return ResourceManager.GetString("WeeklyForecast_7DayTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fehler beim Laden der Wochenvorhersage: {0}.
+        /// </summary>
+        public static string WeeklyForecast_ErrorLoading {
+            get {
+                return ResourceManager.GetString("WeeklyForecast_ErrorLoading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lade Wochenvorhersage....
+        /// </summary>
+        public static string WeeklyForecast_LoadingData {
+            get {
+                return ResourceManager.GetString("WeeklyForecast_LoadingData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keine Wochenvorhersage verfügbar..
+        /// </summary>
+        public static string WeeklyForecast_NoDataAvailable {
+            get {
+                return ResourceManager.GetString("WeeklyForecast_NoDataAvailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wind.
+        /// </summary>
+        public static string Wind {
+            get {
+                return ResourceManager.GetString("Wind", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to O.
         /// </summary>
-        internal static string Wind_E {
+        public static string Wind_E {
             get {
                 return ResourceManager.GetString("Wind_E", resourceCulture);
             }
@@ -333,7 +756,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to ONO.
         /// </summary>
-        internal static string Wind_ENE {
+        public static string Wind_ENE {
             get {
                 return ResourceManager.GetString("Wind_ENE", resourceCulture);
             }
@@ -342,7 +765,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to OSO.
         /// </summary>
-        internal static string Wind_ESE {
+        public static string Wind_ESE {
             get {
                 return ResourceManager.GetString("Wind_ESE", resourceCulture);
             }
@@ -351,7 +774,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to N.
         /// </summary>
-        internal static string Wind_N {
+        public static string Wind_N {
             get {
                 return ResourceManager.GetString("Wind_N", resourceCulture);
             }
@@ -360,7 +783,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to NO.
         /// </summary>
-        internal static string Wind_NE {
+        public static string Wind_NE {
             get {
                 return ResourceManager.GetString("Wind_NE", resourceCulture);
             }
@@ -369,7 +792,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to NNO.
         /// </summary>
-        internal static string Wind_NNE {
+        public static string Wind_NNE {
             get {
                 return ResourceManager.GetString("Wind_NNE", resourceCulture);
             }
@@ -378,7 +801,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to NNW.
         /// </summary>
-        internal static string Wind_NNW {
+        public static string Wind_NNW {
             get {
                 return ResourceManager.GetString("Wind_NNW", resourceCulture);
             }
@@ -387,7 +810,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to NW.
         /// </summary>
-        internal static string Wind_NW {
+        public static string Wind_NW {
             get {
                 return ResourceManager.GetString("Wind_NW", resourceCulture);
             }
@@ -396,7 +819,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to S.
         /// </summary>
-        internal static string Wind_S {
+        public static string Wind_S {
             get {
                 return ResourceManager.GetString("Wind_S", resourceCulture);
             }
@@ -405,7 +828,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to SO.
         /// </summary>
-        internal static string Wind_SE {
+        public static string Wind_SE {
             get {
                 return ResourceManager.GetString("Wind_SE", resourceCulture);
             }
@@ -414,7 +837,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to SSO.
         /// </summary>
-        internal static string Wind_SSE {
+        public static string Wind_SSE {
             get {
                 return ResourceManager.GetString("Wind_SSE", resourceCulture);
             }
@@ -423,7 +846,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to SSW.
         /// </summary>
-        internal static string Wind_SSW {
+        public static string Wind_SSW {
             get {
                 return ResourceManager.GetString("Wind_SSW", resourceCulture);
             }
@@ -432,7 +855,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to SW.
         /// </summary>
-        internal static string Wind_SW {
+        public static string Wind_SW {
             get {
                 return ResourceManager.GetString("Wind_SW", resourceCulture);
             }
@@ -441,7 +864,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to W.
         /// </summary>
-        internal static string Wind_W {
+        public static string Wind_W {
             get {
                 return ResourceManager.GetString("Wind_W", resourceCulture);
             }
@@ -450,7 +873,7 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to WNW.
         /// </summary>
-        internal static string Wind_WNW {
+        public static string Wind_WNW {
             get {
                 return ResourceManager.GetString("Wind_WNW", resourceCulture);
             }
@@ -459,9 +882,18 @@ namespace MiniMate.Modules.Weather.Resources {
         /// <summary>
         ///   Looks up a localized string similar to WSW.
         /// </summary>
-        internal static string Wind_WSW {
+        public static string Wind_WSW {
             get {
                 return ResourceManager.GetString("Wind_WSW", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windböen.
+        /// </summary>
+        public static string WindGusts {
+            get {
+                return ResourceManager.GetString("WindGusts", resourceCulture);
             }
         }
     }
