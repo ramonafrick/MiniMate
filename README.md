@@ -9,6 +9,10 @@ A modular digital companion with useful everyday tools, built with Blazor WebAss
 
 Runs in the browser (German and English), nothing to install. Release and setup notes: [docs/Release.md](docs/Release.md).
 
+### Android app
+
+Download the APK from the [Releases page](https://github.com/ramonafrick/MiniMate/releases) (newest version at the top; versions with a suffix such as `-rc1` are pre-releases) and open it on your phone. Android asks once to allow installing from this source. The app needs internet for the weather and, if you want weather for where you are, the location permission.
+
 ## What is MiniMate?
 MiniMate is a modern web application that combines various practical modules in a unified, user-friendly interface. Each module is developed independently and can be extended separately. The goal is to help children learn to make informed decisions about their daily activities.
 
