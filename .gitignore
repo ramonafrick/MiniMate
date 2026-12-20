@@ -447,3 +447,9 @@ FodyWeavers.xsd
 
 # Keep the release skill (otherwise matched by [Rr]elease/ above)
 !.claude/skills/release/
+
+# Signing material and local secrets - never commit
+*.keystore
+*.jks
+.env
+.env.*
