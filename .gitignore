@@ -444,3 +444,6 @@ FodyWeavers.xsd
 
 # Claude Code local settings (personal, machine-specific — not shared)
 **/.claude/settings.local.json
+
+# Keep the release skill (otherwise matched by [Rr]elease/ above)
+!.claude/skills/release/
