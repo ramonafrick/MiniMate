@@ -54,3 +54,25 @@ Der Workflow baut die signierte APK, prüft Signatur und Berechtigungen (Interne
 
 - Die `ApplicationId` ist `io.github.ramonafrick.minimate` (in `src/MiniMate.Maui/MiniMate.Maui.csproj`). Nach dem ersten verteilten Release nie mehr ändern, sonst gilt es als andere App.
 - Die APK muss auf einem echten Gerät getestet werden (Standort erlaubt und verweigert, Sprache, Offline).
+
+## 3. Repository-Schutz (Rulesets)
+
+Beide Rulesets liegen unter Settings → Rules → Rulesets und sind auf **Active** gestellt. Bypass für beide: Rolle **Repository admin**, Modus **Always**.
+
+### Android release tags
+
+- Ziel: Tags nach dem Muster `android-v*`.
+- Regeln: Restrict creations, Restrict updates, Restrict deletions.
+- Wirkung: Ein Release-Tag löst den signierten Build mit den Keystore-Secrets aus. Nur Admins dürfen Tags anlegen, verschieben oder löschen. Ein veröffentlichtes Release bleibt unverändert.
+- Einen Tag als Admin zu löschen oder zu verschieben ist trotzdem möglich (Bypass). Dabei auch das zugehörige GitHub Release löschen.
+
+### Protect main
+
+- Ziel: Standard-Branch `main`.
+- Regeln: Restrict deletions, Block force pushes.
+- Wirkung: `main` kann nicht gelöscht und die Historie nicht überschrieben werden. Direkte Pushes bleiben möglich.
+- Optional später: "Require status checks to pass" mit `build`, `test-fast` und den Security-Jobs. `test-integration` (E2E) nicht auswählen, weil er nur bei Pushes auf `main` läuft und einen Pull Request sonst dauerhaft blockiert.
+
+### Falls ein Push abgelehnt wird
+
+Meldet `git push` "Repository rule violations", ist der Bypass nicht richtig gesetzt: Rolle Repository admin, Modus **Always**.
