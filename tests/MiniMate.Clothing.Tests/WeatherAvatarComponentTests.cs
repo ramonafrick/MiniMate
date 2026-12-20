@@ -11,7 +11,7 @@ using MiniMate.Modules.Weather.Domain;
 
 namespace MiniMate.Clothing.Tests;
 
-public class WeatherAvatarComponentTests : TestContext
+public class WeatherAvatarComponentTests : BunitContext
 {
     public WeatherAvatarComponentTests()
     {
@@ -22,7 +22,7 @@ public class WeatherAvatarComponentTests : TestContext
     [Fact]
     public void Render_WithoutWeatherData_ShowsPlaceholder()
     {
-        var cut = RenderComponent<WeatherAvatarComponent>();
+        var cut = Render<WeatherAvatarComponent>();
 
         Assert.NotNull(cut.Find(".weather-avatar-placeholder"));
         Assert.Empty(cut.FindAll(".clothing-card"));
@@ -35,7 +35,7 @@ public class WeatherAvatarComponentTests : TestContext
             new CurrentWeather("2026-01-01T12:00", 900, 6, 50, 6, 1, 1.5, 1.5, 0, 0, 61, 80, 1010, 5, 180, 8, 1, 8000),
             null);
 
-        var cut = RenderComponent<WeatherAvatarComponent>(p => p.Add(c => c.WeatherData, weather));
+        var cut = Render<WeatherAvatarComponent>(p => p.Add(c => c.WeatherData, weather));
 
         Assert.NotNull(cut.Find("img.avatar-image"));
         Assert.NotEmpty(cut.FindAll(".clothing-card"));

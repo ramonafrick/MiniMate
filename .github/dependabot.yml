@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: nuget
+    directories:
+      - /src/**
+      - /tests/**
+    schedule:
+      interval: weekly
+    groups:
+      microsoft:
+        patterns: ["Microsoft.*", "System.*"]
+      test-tools:
+        patterns: ["xunit*", "Microsoft.NET.Test.Sdk", "NSubstitute", "bunit*", "Microsoft.Playwright*"]

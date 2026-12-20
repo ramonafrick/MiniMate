@@ -14,12 +14,15 @@ dotnet publish src/MiniMate.Web -c Release -o artifacts/web
 ```
 Output `artifacts/web/wwwroot`. For GitHub Pages under a repo sub-path: set `<base href="/MiniMate/">` in `wwwroot/index.html`, add `.nojekyll` and a `404.html` copy of `index.html` (SPA routing). Test the published output with a static server, not only `dotnet run`.
 
-## CI sketch (`.github/workflows/ci.yml`)
+## CI (`.github/workflows/ci.yml`)
 
-- `windows-latest` or `ubuntu-latest` + `actions/setup-dotnet` (10.0.x).
-- `dotnet build src/MiniMate.Web` and module projects; `dotnet format … --verify-no-changes`; `dotnet test src/MiniMate.sln --filter "Category!=E2E"`.
-- E2E job (separate, after build): `playwright.ps1 install --with-deps chromium`, then `dotnet test tests/MiniMate.E2E.Tests` (starts the host itself) — or publish the web app, serve it statically and set `MINIMATE_BASE_URL`. See `testing`.
-- Optional job `android`: `dotnet workload install maui-android`, `dotnet publish src/MiniMate.Maui -f net10.0-android -c Release`, upload the APK as artifact; keystore from secrets only.
+One workflow, two job groups, runs on push to `main`, on PRs and manually. Solution filter `src/MiniMate.CI.slnf` = web host + modules + tests (the MAUI host needs workloads and is not part of it). SDK from `global.json`.
+
+- **build-and-test**: `runner-smoke` (toolchain), `build` (restore, `dotnet format --verify-no-changes`, Release build) → `test-fast` (`Category!=E2E`) → `test-integration` (Playwright E2E, **only on push to main**, installs Chromium with `playwright.ps1 install --with-deps`), `pin-lookup` (manual: every action pinned to a commit SHA, `.github/scripts/check-pins.sh`).
+- **security-gate**: `gitleaks` (full history), `nuget-vulnerable` (`dotnet list package --vulnerable --include-transitive`, fails on any finding), `security-exceptions` (validates `.trivyignore`: reason comment + `exp:` date, not expired, max 90 days) → `trivy-fs` (HIGH/CRITICAL, unfixed ignored, uses `.trivyignore`). No `trivy-image`: there is no container image.
+- Rules: all actions pinned by SHA with the version as comment (Dependabot updates them weekly, also NuGet), `permissions: contents: read`, `persist-credentials: false`. Resolve a tag to a SHA with `git ls-remote --tags https://github.com/<owner>/<repo>.git`.
+- A vulnerable NuGet package is fixed by updating it (keep Microsoft.* on the same 10.0.x patch); only if impossible add a justified, expiring entry to `.trivyignore`.
+- Not in CI yet: Android APK build/signing, GitHub Pages deploy (separate workflows, see below and the HeroPath repo as reference). Optional APK job: `dotnet workload install maui-android`, `dotnet publish src/MiniMate.Maui -f net10.0-android -c Release`, keystore from secrets only.
 
 ## APK release checklist
 

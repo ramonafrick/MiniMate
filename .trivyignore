@@ -1,0 +1,4 @@
+# Accepted findings. Every entry needs a justification comment directly above it and an expiry:
+#   # Why this is acceptable (and the ticket/link)
+#   CVE-2025-12345 exp:2026-03-01
+# CI (security-exceptions job) fails on entries without comment/expiry, expired or more than 90 days ahead.

@@ -84,7 +84,7 @@ namespace MiniMate.Modules.Clothing.Application.Services
                 },
 
                 // Cool with heavy rain (0-10°C)
-                (>= 0 and < 10, > 5, _, _, _) => new ClothingRecommendation
+                ( >= 0 and < 10, > 5, _, _, _) => new ClothingRecommendation
                 {
                     WeatherDescription = WeatherDescription.CoolWithHeavyRain,
                     Description = WeatherDescription.CoolWithHeavyRain.Translate(_localizer),
@@ -93,7 +93,7 @@ namespace MiniMate.Modules.Clothing.Application.Services
                 },
 
                 // Cool with rain (0-10°C)
-                (>= 0 and < 10, > 0, _, _, _) => new ClothingRecommendation
+                ( >= 0 and < 10, > 0, _, _, _) => new ClothingRecommendation
                 {
                     WeatherDescription = WeatherDescription.CoolWithRain,
                     Description = WeatherDescription.CoolWithRain.Translate(_localizer),
@@ -102,7 +102,7 @@ namespace MiniMate.Modules.Clothing.Application.Services
                 },
 
                 // Cool and windy (0-10°C)
-                (>= 0 and < 10, _, _, > 30, _) => new ClothingRecommendation
+                ( >= 0 and < 10, _, _, > 30, _) => new ClothingRecommendation
                 {
                     WeatherDescription = WeatherDescription.CoolAndWindy,
                     Description = WeatherDescription.CoolAndWindy.Translate(_localizer),
@@ -111,7 +111,7 @@ namespace MiniMate.Modules.Clothing.Application.Services
                 },
 
                 // Cool (0-10°C) - Check for fog or significant wind chill
-                (>= 0 and < 10, _, _, _, _) when isFoggy || hasSignificantWindChill => new ClothingRecommendation
+                ( >= 0 and < 10, _, _, _, _) when isFoggy || hasSignificantWindChill => new ClothingRecommendation
                 {
                     WeatherDescription = WeatherDescription.Cool,
                     Description = WeatherDescription.Cool.Translate(_localizer),
@@ -120,7 +120,7 @@ namespace MiniMate.Modules.Clothing.Application.Services
                 },
 
                 // Cool (0-10°C) - Normal conditions
-                (>= 0 and < 10, _, _, _, _) => new ClothingRecommendation
+                ( >= 0 and < 10, _, _, _, _) => new ClothingRecommendation
                 {
                     WeatherDescription = WeatherDescription.Cool,
                     Description = WeatherDescription.Cool.Translate(_localizer),
@@ -129,7 +129,7 @@ namespace MiniMate.Modules.Clothing.Application.Services
                 },
 
                 // Mild with rain (10-15°C)
-                (>= 10 and < 15, > 0, _, _, _) => new ClothingRecommendation
+                ( >= 10 and < 15, > 0, _, _, _) => new ClothingRecommendation
                 {
                     WeatherDescription = WeatherDescription.MildWithRain,
                     Description = WeatherDescription.MildWithRain.Translate(_localizer),
@@ -138,7 +138,7 @@ namespace MiniMate.Modules.Clothing.Application.Services
                 },
 
                 // Mild (10-15°C)
-                (>= 10 and < 15, _, _, _, _) => new ClothingRecommendation
+                ( >= 10 and < 15, _, _, _, _) => new ClothingRecommendation
                 {
                     WeatherDescription = WeatherDescription.Mild,
                     Description = WeatherDescription.Mild.Translate(_localizer),
@@ -147,7 +147,7 @@ namespace MiniMate.Modules.Clothing.Application.Services
                 },
 
                 // Warm with rain (15-20°C)
-                (>= 15 and < 20, > 0, _, _, _) => new ClothingRecommendation
+                ( >= 15 and < 20, > 0, _, _, _) => new ClothingRecommendation
                 {
                     WeatherDescription = WeatherDescription.WarmWithRain,
                     Description = WeatherDescription.WarmWithRain.Translate(_localizer),
@@ -156,7 +156,7 @@ namespace MiniMate.Modules.Clothing.Application.Services
                 },
 
                 // Warm (15-20°C)
-                (>= 15 and < 20, _, _, _, _) => new ClothingRecommendation
+                ( >= 15 and < 20, _, _, _, _) => new ClothingRecommendation
                 {
                     WeatherDescription = WeatherDescription.Warm,
                     Description = WeatherDescription.Warm.Translate(_localizer),
@@ -165,7 +165,7 @@ namespace MiniMate.Modules.Clothing.Application.Services
                 },
 
                 // Hot with thunderstorm (above 25°C)
-                (>= 25, _, _, _, >= 95 and <= 99) => new ClothingRecommendation
+                ( >= 25, _, _, _, >= 95 and <= 99) => new ClothingRecommendation
                 {
                     WeatherDescription = WeatherDescription.HotWithThunderstorm,
                     Description = WeatherDescription.HotWithThunderstorm.Translate(_localizer),
@@ -174,7 +174,7 @@ namespace MiniMate.Modules.Clothing.Application.Services
                 },
 
                 // Hot with rain (above 25°C)
-                (>= 25, > 0, _, _, _) => new ClothingRecommendation
+                ( >= 25, > 0, _, _, _) => new ClothingRecommendation
                 {
                     WeatherDescription = WeatherDescription.HotWithRain,
                     Description = WeatherDescription.HotWithRain.Translate(_localizer),
@@ -183,7 +183,7 @@ namespace MiniMate.Modules.Clothing.Application.Services
                 },
 
                 // Very hot (above 30°C)
-                (>= 30, _, _, _, _) => new ClothingRecommendation
+                ( >= 30, _, _, _, _) => new ClothingRecommendation
                 {
                     WeatherDescription = WeatherDescription.VeryHot,
                     Description = WeatherDescription.VeryHot.Translate(_localizer),
@@ -192,7 +192,7 @@ namespace MiniMate.Modules.Clothing.Application.Services
                 },
 
                 // Hot (20-30°C)
-                (>= 20 and < 30, _, _, _, _) => new ClothingRecommendation
+                ( >= 20 and < 30, _, _, _, _) => new ClothingRecommendation
                 {
                     WeatherDescription = WeatherDescription.Hot,
                     Description = WeatherDescription.Hot.Translate(_localizer),

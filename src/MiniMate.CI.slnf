@@ -1,0 +1,19 @@
+{
+  "solution": {
+    "path": "MiniMate.sln",
+    "projects": [
+      "MiniMate.Web\\MiniMate.Web.csproj",
+      "Modules\\MiniMate.Modules.Calendar\\MiniMate.Modules.Calendar.csproj",
+      "Modules\\MiniMate.Modules.Clothing\\MiniMate.Modules.Clothing.csproj",
+      "Modules\\MiniMate.Modules.Home\\MiniMate.Modules.Home.csproj",
+      "Modules\\MiniMate.Modules.Location\\MiniMate.Modules.Location.csproj",
+      "Modules\\MiniMate.Modules.Profile\\MiniMate.Modules.Profile.csproj",
+      "Modules\\MiniMate.Modules.Weather\\MiniMate.Modules.Weather.csproj",
+      "..\\tests\\MiniMate.Clothing.Tests\\MiniMate.Clothing.Tests.csproj",
+      "..\\tests\\MiniMate.E2E.Tests\\MiniMate.E2E.Tests.csproj",
+      "..\\tests\\MiniMate.Location.Tests\\MiniMate.Location.Tests.csproj",
+      "..\\tests\\MiniMate.Profile.Tests\\MiniMate.Profile.Tests.csproj",
+      "..\\tests\\MiniMate.Weather.Tests\\MiniMate.Weather.Tests.csproj"
+    ]
+  }
+}
