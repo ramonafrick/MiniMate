@@ -21,6 +21,19 @@ A modular web and Android app with useful everyday tools, designed to help kids 
 
 MiniMate combines small practical modules in one friendly interface. Pick a place or use your location, see the current weather on a weather avatar, and get a clothing recommendation that fits. Each module is developed independently and can be extended separately.
 
+<table>
+  <tr>
+    <td width="45%"><img src="docs/images/home.png" alt="Home page: greeting 'Hello Max, nice to see you' with the MiniMate mascot and a navigation menu" /></td>
+    <td width="25%"><img src="docs/images/clothing.png" alt="Weather page: a boy in a yellow jacket for cool weather and the recommended clothing: jacket, sweater, long pants, sneakers" /></td>
+    <td width="30%"><img src="docs/images/forecast.png" alt="24-hour and 7-day forecast with temperature, rain probability and rain intensity" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Say hello</b></td>
+    <td align="center"><b>Know what to wear</b></td>
+    <td align="center"><b>See what is coming</b></td>
+  </tr>
+</table>
+
 ## Modules
 
 | Module | What it does |
