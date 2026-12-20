@@ -4,14 +4,23 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 3
   - package-ecosystem: nuget
     directories:
       - /src/**
       - /tests/**
     schedule:
       interval: weekly
+    open-pull-requests-limit: 3
     groups:
       microsoft:
         patterns: ["Microsoft.*", "System.*"]
       test-tools:
         patterns: ["xunit*", "Microsoft.NET.Test.Sdk", "NSubstitute", "bunit*", "Microsoft.Playwright*"]
+    ignore:
+      # The project targets .NET 10 (global.json). Microsoft.* and System.* stay on 10.x;
+      # move to the next major only together with the target framework and the SDK.
+      - dependency-name: "Microsoft.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "System.*"
+        update-types: ["version-update:semver-major"]
