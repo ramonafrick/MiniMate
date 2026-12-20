@@ -1,68 +1,148 @@
-﻿# MiniMate 🌤️
+﻿<div align="center">
 
-A modular digital companion with useful everyday tools, built with Blazor WebAssembly - designed to help kids learn and make smart daily decisions.
+<img src="src/MiniMate.Web/wwwroot/icon-192.png" alt="MiniMate app icon: a friendly green and purple M with a smiling face" width="128" />
+
+# MiniMate
+
+**Your daily companion: check the weather, know what to wear.**
+
+A modular web and Android app with useful everyday tools, designed to help kids make smart daily decisions.
 
 [![CI](https://github.com/ramonafrick/MiniMate/actions/workflows/ci.yml/badge.svg)](https://github.com/ramonafrick/MiniMate/actions/workflows/ci.yml)
 [![Pages](https://github.com/ramonafrick/MiniMate/actions/workflows/pages.yml/badge.svg)](https://github.com/ramonafrick/MiniMate/actions/workflows/pages.yml)
 
 ### [▶ Open MiniMate](https://ramonafrick.github.io/MiniMate/)
 
-Runs in the browser (German and English), nothing to install. Release and setup notes: [docs/Release.md](docs/Release.md).
+*Runs in the browser in German and English. Nothing to install.*
 
-### Android app
+</div>
 
-Download the APK from the [Releases page](https://github.com/ramonafrick/MiniMate/releases) (newest version at the top; versions with a suffix such as `-rc1` are pre-releases) and open it on your phone. Android asks once to allow installing from this source. The app needs internet for the weather and, if you want weather for where you are, the location permission.
+## What is it?
 
-## What is MiniMate?
-MiniMate is a modern web application that combines various practical modules in a unified, user-friendly interface. Each module is developed independently and can be extended separately. The goal is to help children learn to make informed decisions about their daily activities.
+MiniMate combines small practical modules in one friendly interface. Pick a place or use your location, see the current weather on a weather avatar, and get a clothing recommendation that fits. Each module is developed independently and can be extended separately.
 
-## Current Modules:
-- 🌤️ **Weather** - Current weather data with location search
-- 👕 **Clothing** - Smart clothing recommendations based on weather conditions
-- 📅 **Calendar** - Calendar and event management
-- 👤 **Profile** - User profile management
-- 📍 **Location** - Location services and geolocation
+## Modules
 
-## 🛠️ Technology Stack
+| Module | What it does |
+|---|---|
+| 🌤️ **Weather** | Current weather and a weather avatar, with location search |
+| 👕 **Clothing** | Clothing recommendations based on the weather |
+| 📍 **Location** | Place search with autocomplete and GPS location |
+| 👤 **Profile** | User profile |
+| 📅 **Calendar** | Calendar and events |
+| 🏠 **Home** | Start page that brings the modules together |
 
-**Frontend & Framework**
-- .NET 10
-- Blazor WebAssembly
-- C# 12
+## Features
 
-**Architecture & Patterns**
-- Clean Architecture (Domain, Application, Infrastructure, UI)
-- Modular Monolith
-- Shared Kernel Pattern
+- 📱 **Responsive** for phones, tablets and desktops
+- 🔍 **Place search** with autocomplete and GPS location worldwide
+- 👕 **Clothing tips** that follow the weather
+- 🌍 **German and English**, switchable at any time
+- 👶 **Kid-friendly** interface with smooth animations
+- ⚡ **Fast and light**, runs completely client-side
 
-**Features**
-- Localization (German/English)
-- REST API Integration
-- CSS Isolation
+## Ways to use it
 
-**External APIs**
-- Open-Meteo API (Weather & Geocoding)
-- Geolocation API
+| Way | For | How |
+|---|---|---|
+| **Online** | Any browser | Open [ramonafrick.github.io/MiniMate](https://ramonafrick.github.io/MiniMate/) |
+| **Android app** | Phones and tablets | Download the APK from the [Releases page](https://github.com/ramonafrick/MiniMate/releases) |
 
-## 🏗️ Architecture
+**Android:** the newest version is at the top. Versions with a suffix such as `-rc1` are pre-releases. Open the APK on your phone. Android asks once to allow installing from this source. The app needs internet for the weather and, for weather where you are, the location permission.
 
-**Clean Architecture Layers:**
-- **Domain** - Business logic and entities
-- **Application** - Services, contracts, and use cases
-- **Infrastructure** - External services and API integrations
-- **UI** - Blazor components with code-behind pattern
+## Under the hood
 
-**Module Structure:**
-Each module is a self-contained project with its own layers, resources, and service registration
+MiniMate is a client-side app: C# compiled to WebAssembly, served as static files, plus the same modules inside a .NET MAUI Blazor Hybrid app for Android. There is no own server and no database.
 
-## ✨ Features:
-- 📱 Responsive design for all devices
-- 🔍 Smart location search with autocomplete
-- 📍 GPS location support worldwide
-- 🌍 Multi-language support (German/English)
-- ⚡ Fast and lightweight
-- 🎨 Modern UI with smooth animations
-- 👶 Kid-friendly interface
-- 👕 Smart clothing recommendations based on weather
-- 📅 Event and calendar management
-- 👤 Personalized user profiles
+| | |
+|---|---|
+| **Platform** | .NET 10, C# 14, Blazor WebAssembly |
+| **UI** | Razor components with code-behind, CSS isolation, German and English `.resx` |
+| **Architecture** | Modular Clean Architecture with one project per module, two hosts: Blazor WebAssembly (web) and .NET MAUI Blazor Hybrid (Android) |
+| **External APIs** | [Open-Meteo](https://open-meteo.com/) (weather and geocoding), Nominatim (place names), browser and Android geolocation |
+| **Tests** | xUnit, bUnit, NSubstitute, Playwright for .NET (E2E with stubbed external APIs) |
+| **Delivery** | GitHub Actions, GitHub Pages, a signed APK attached to GitHub Releases |
+
+### Hosts and modules
+
+Both hosts reference all modules and register them with one `Add<Module>Module()` call each. Modules depend on each other in one direction only.
+
+```mermaid
+flowchart LR
+  web["MiniMate.Web<br/>Blazor WebAssembly"] -- registers --> modules
+  maui["MiniMate.Maui<br/>Android, Blazor Hybrid"] -- registers --> modules
+
+  subgraph modules["Modules (src/Modules)"]
+    home["Home"] --> profile["Profile"]
+    profile --> location["Location"]
+    weather["Weather"] --> location
+    clothing["Clothing"] --> weather
+    calendar["Calendar"] --> weather
+  end
+```
+
+### Inside a module
+
+Every module has the same layers as folders in one project. The UI depends on the application layer, the application layer on the domain, and the infrastructure implements the interfaces of the application layer.
+
+```mermaid
+flowchart TB
+  ui["UI<br/>Razor components, code-behind, CSS isolation"] --> app["Application<br/>services, contracts, use cases"]
+  app --> domain["Domain<br/>business rules and entities"]
+  infra["Infrastructure<br/>HTTP clients, platform services"] -. implements .-> app
+```
+
+### What happens when you ask for the weather
+
+```mermaid
+sequenceDiagram
+  actor Kid
+  participant UI as Weather UI
+  participant Loc as LocationService
+  participant Wx as WeatherService
+  participant Clo as ClothingService
+  participant API as Open-Meteo / Nominatim
+
+  Kid->>UI: taps "My location" or picks a place
+  UI->>Loc: resolve place or GPS position
+  Loc->>API: geocoding request
+  API-->>Loc: coordinates and place name
+  UI->>Wx: get weather for the place
+  Wx->>API: forecast request
+  API-->>Wx: temperature, wind, weather code
+  Wx-->>UI: weather data
+  UI->>Clo: recommend clothing for the weather
+  Clo-->>UI: recommendation
+  UI-->>Kid: weather avatar and what to wear
+```
+
+### Quality gates on every push
+
+- Unit and component tests for services, weather data and the weather avatar
+- Playwright end-to-end flows in a real browser, with Open-Meteo and Nominatim stubbed
+- `dotnet format --verify-no-changes`, build without warnings
+- Security gate: secret scan (gitleaks), vulnerable NuGet packages, Trivy filesystem scan
+- Every GitHub Action is pinned to a commit SHA, Dependabot keeps them current
+
+The project is built with AI pair programming: the `.claude/` folder holds the skills and agents ([Claude Code](https://claude.com/claude-code)) that know the architecture, the design system and the test conventions.
+
+## Run it locally
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+
+```bash
+git clone https://github.com/ramonafrick/MiniMate.git
+cd MiniMate
+dotnet watch --project src/MiniMate.Web
+```
+
+```bash
+dotnet test src/MiniMate.sln --filter "Category!=E2E"          # unit and component tests
+dotnet test tests/MiniMate.E2E.Tests                        # Playwright E2E (install the browsers once)
+```
+
+The Android host `src/MiniMate.Maui` needs the .NET MAUI Android workload and is not part of the CI solution filter. Release and setup notes (signing, tags, GitHub Pages): [docs/Release.md](docs/Release.md) (German).
+
+## License
+
+[MIT](LICENSE) © 2026 ramonafrick
