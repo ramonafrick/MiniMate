@@ -71,7 +71,8 @@ Beide Rulesets liegen unter Settings → Rules → Rulesets und sind auf **Activ
 - Ziel: Standard-Branch `main`.
 - Regeln: Restrict deletions, Block force pushes.
 - Wirkung: `main` kann nicht gelöscht und die Historie nicht überschrieben werden. Direkte Pushes bleiben möglich.
-- Optional später: "Require status checks to pass" mit `build`, `test-fast` und den Security-Jobs. `test-integration` (E2E) nicht auswählen, weil er nur bei Pushes auf `main` läuft und einen Pull Request sonst dauerhaft blockiert.
+- Require status checks to pass (aktiv): `build`, `test-fast`, `gitleaks`, `nuget-vulnerable`, `trivy-fs` (alle von GitHub Actions). `test-integration` (E2E) ist bewusst nicht dabei, weil er nur bei Pushes auf `main` läuft und einen Pull Request sonst dauerhaft blockiert.
+- Direkte Pushes auf `main` gehen nur durch den Admin-Bypass (GitHub meldet dann "Bypassed rule violations"). Ohne Bypass müssten Änderungen über einen Branch mit grünen Checks kommen.
 
 ### Falls ein Push abgelehnt wird
 
