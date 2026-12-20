@@ -52,5 +52,5 @@ Der Workflow baut die signierte APK, prüft Signatur und Berechtigungen (Interne
 
 ### Vor dem ersten echten Release
 
-- `ApplicationId` in `src/MiniMate.Maui/MiniMate.Maui.csproj` ist noch der Vorlagenwert `com.companyname.minimate.maui`. Vor dem ersten verteilten Release ändern, danach nie mehr (sonst gilt es als andere App).
+- Die `ApplicationId` ist `io.github.ramonafrick.minimate` (in `src/MiniMate.Maui/MiniMate.Maui.csproj`). Nach dem ersten verteilten Release nie mehr ändern, sonst gilt es als andere App.
 - Die APK muss auf einem echten Gerät getestet werden (Standort erlaubt und verweigert, Sprache, Offline).

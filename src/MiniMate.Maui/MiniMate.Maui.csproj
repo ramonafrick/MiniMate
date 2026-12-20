@@ -22,10 +22,10 @@
         <Nullable>enable</Nullable>
 
         <!-- Display name -->
-        <ApplicationTitle>MiniMate.Maui</ApplicationTitle>
+        <ApplicationTitle>MiniMate</ApplicationTitle>
 
         <!-- App Identifier -->
-        <ApplicationId>com.companyname.minimate.maui</ApplicationId>
+        <ApplicationId>io.github.ramonafrick.minimate</ApplicationId>
 
         <!-- Versions -->
         <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>

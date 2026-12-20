@@ -5,7 +5,7 @@ description: MiniMate MAUI Blazor Hybrid host and Android APK — MiniMate.Maui 
 
 # MAUI host and Android APK
 
-Project: `src/MiniMate.Maui` (Blazor Hybrid, `net10.0-android;ios;maccatalyst` + windows on Windows). Android min SDK 24. `AndroidPackageFormat` is `apk`. ApplicationId is still the template value `com.companyname.minimate.maui` — change it before any store release.
+Project: `src/MiniMate.Maui` (Blazor Hybrid, `net10.0-android;ios;maccatalyst` + windows on Windows). Android min SDK 24. `AndroidPackageFormat` is `apk`. ApplicationId is `io.github.ramonafrick.minimate` — never change it after the first distributed release (Android treats another id as another app).
 
 ## Build and run
 
@@ -15,7 +15,7 @@ dotnet build src/MiniMate.Maui -f net10.0-android                 # Debug
 dotnet build src/MiniMate.Maui -f net10.0-android -t:Run          # deploy to running emulator/device
 dotnet publish src/MiniMate.Maui -f net10.0-android -c Release    # APK in bin/Release/net10.0-android/publish/ (or bin/.../*-Signed.apk)
 adb devices
-adb install -r path/to/com.companyname.minimate.maui-Signed.apk
+adb install -r path/to/io.github.ramonafrick.minimate-Signed.apk
 adb logcat | grep -i -E "minimate|dotnet|mono"                    # runtime errors
 ```
 
